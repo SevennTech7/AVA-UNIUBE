@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#262a33">
+  <title>Portal Acadêmico | AVA Uniube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+  <a class="brand" href="#/home" data-page="home">
+    <img 
+      src="https://play-lh.googleusercontent.com/ZBU68-7VliZrN8g-FsBuUGZDJlgOa2TiihyTdFoq059gls4kOmmzh8Gaqtg4pPMFm2BcSDVuEQq1yHs0FxE0rA"
+      alt="Logo UNIUBE"
+      class="brand-logo"
+    >
+  </a>
+
+      <button class="student-mini" data-action="open-profile-card" aria-label="Ver ficha do aluno">
+        <img data-bind="photo" src="" alt="Foto do estudante">
+        <span><strong data-bind="name"></strong><small data-bind="ra-label"></small></span>
+        <span class="status-dot" aria-hidden="true"></span>
+      </button>
+
+      <p class="nav-caption">MENU PRINCIPAL</p>
+      <nav class="main-nav" aria-label="Menu principal">
+        <button class="nav-item" data-page="home"><span class="nav-icon">⌂</span>Visão geral</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">♙</span>Meu perfil</button>
+        <button class="nav-item" data-page="address"><span class="nav-icon">⌖</span>Endereço acadêmico</button>
+        <button class="nav-item" data-page="courses"><span class="nav-icon">▤</span>Meus cursos <span class="nav-count">1</span></button>
+      </nav>
+
+      <p class="nav-caption nav-caption-spaced">VIDA ACADÊMICA</p>
+      <nav class="main-nav" aria-label="Vida acadêmica">
+        <button class="nav-item" data-page="finance"><span class="nav-icon">＄</span>Financeiro</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Calendário</button>
+        <button class="nav-item" data-page="documents"><span class="nav-icon">▧</span>Documentos</button>
+        <button class="nav-item" data-page="notifications"><span class="nav-icon">✉</span>Notificações <span class="nav-count alert" data-bind="unread"></span></button>
+        <a class="nav-item nav-external" href="https://ava.uniube.br" target="_blank" rel="noopener"><span class="nav-icon">◈</span>AVA Uniube <span class="nav-count">↗</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-symbol">?</div>
+          <strong>Precisa de ajuda?</strong>
+          <p>Fale com a secretaria, o financeiro ou o suporte técnico.</p>
+          <button class="link-btn" data-page="support">Acessar suporte →</button>
+        </div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙&#xFE0E;</span>Configurações</button>
+        <button class="nav-item" data-action="logout"><span class="nav-icon">⇥</span>Sair</button>
+        <div class="demo-label"><span></span> AMBIENTE DE DEMONSTRAÇÃO</div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" data-action="close-sidebar"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" data-action="toggle-sidebar" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb">
+          <button data-page="home">Portal do aluno</button><b>/</b><strong id="breadcrumbCurrent">Visão geral</strong>
+        </div>
+        <div class="top-actions">
+          <a class="semester-chip" href="https://ava.uniube.br" target="_blank" rel="noopener">AVA Uniube ↗</a>
+          <button class="semester-chip" data-page="calendar">2026 • 2º semestre</button>
+          <button class="icon-button" data-page="notifications" aria-label="Notificações">✉<span class="badge" data-bind="unread"></span></button>
+          <button class="top-profile" data-action="open-profile-card" aria-label="Ver ficha do aluno">
+            <img data-bind="photo" src="" alt=""><span data-bind="first-name"></span><b>⌄</b>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section id="pageContent"></section>
+        <footer class="footer">
+          <span>© 2026 Universidade Horizonte • Portal Acadêmico demonstrativo</span>
+          <span class="footer-links">
+            <button data-action="privacy">Privacidade</button>
+            <button data-action="accessibility">Acessibilidade</button>
+            <button data-page="support">Ajuda</button>
+          </span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação rápida">
+    <button data-page="home"><span>⌂</span>Início</button>
+    <button data-page="courses"><span>▤</span>Cursos</button>
+    <button data-page="calendar"><span>▦</span>Calendário</button>
+    <button data-page="finance"><span>＄</span>Financeiro</button>
+    <button data-page="profile"><span>♙</span>Perfil</button>
+  </nav>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="icon-button" data-action="close-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
